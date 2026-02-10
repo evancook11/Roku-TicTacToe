@@ -1,0 +1,15 @@
+<component name="GameTile" extends="Rectangle">
+	<children>
+		<Label 
+			id="valueLabel"
+			horizAlign="center"
+			vertAlign="center"
+			width="20"
+			height="20"
+		/>
+	</children>
+	<interface>
+		<field id="value" type="string" value="X" alias="valueLabel.text" />
+	</interface>
+	<!-- <script uri="GameTile.brs"/> -->
+</component>

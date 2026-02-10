@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="TicTacToe" extends="Scene">
+	<children>
+		<GameTile width="50" height="50" color="0xFF0000"/>
+	</children>
+	<script type="text/brightscript" uri="MainScene.brs"/>
+</component>
