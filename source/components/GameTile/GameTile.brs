@@ -1,6 +1,19 @@
 sub init()
-	valueLabel = m.top.findNode("valueLabel")
-	valueLabel.width = m.top.width
-	valueLabel.height = m.top.height
-	print "test"
+	m.valueLabel = m.top.findNode("valueLabel")
+	m.top.observeField("width", "updateSize")
+	m.top.observeField("height", "updateSize")
+	updateSize()
 end sub
+
+
+sub updateSize()
+	m.valueLabel.width = m.top.width
+	m.valueLabel.height = m.top.height
+end sub
+
+sub onContentChanged()
+	content = m.top.itemContent
+	m.top.color = content.color
+	m.top.value = content.value
+end sub
+

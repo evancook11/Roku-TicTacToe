@@ -3,13 +3,13 @@
 		<Label 
 			id="valueLabel"
 			horizAlign="center"
-			vertAlign="center"
-			width="20"
-			height="20"
-		/>
+			vertAlign="center">
+			<Font role="font" uri="font:SystemFontFile" size="40" />
+		</Label>
 	</children>
+	<script uri="GameTile.brs"/>
 	<interface>
-		<field id="value" type="string" value="X" alias="valueLabel.text" />
+		<field id="itemContent" type="Node" onChange="onContentChanged"/>
+		<field id="value" type="string" value="" alias="valueLabel.text" />
 	</interface>
-	<!-- <script uri="GameTile.brs"/> -->
 </component>
