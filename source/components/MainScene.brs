@@ -5,6 +5,7 @@ sub init()
 	m.curPlayer = "X"
 	m.grid.observeField("itemSelected", "handleTileClick")
 	m.layoutGroup = m.top.findNode("LayoutGroup")
+	m.turn = 0
 
 	centerLayoutGroup()
 
@@ -40,11 +41,15 @@ sub handleTileClick(event as Object)
 	index = event.getData()
 	content = m.grid.content.getChild(index)
 	if not content.clicked
+		m.turn += 1
 		content.clicked = true
 		content.value = m.curPlayer
 		if checkBoard()
-			gameWon()
+			endGame("win")
 			return
+		end if
+		if m.turn = 9
+			endGame("draw")
 		end if
 		if m.curPlayer = "X"
 			m.curPlayer = "O"
@@ -79,9 +84,13 @@ function allEqual(val1 as string, val2 as string, val3 as string) as boolean
 	return val1 = val2 and val2 = val3
 end function
 
-sub gameWon()
+sub endGame(result as string)
 	winMessage = m.layoutGroup.createChild("Label")
-	winMessage.text = "Player " + m.curPlayer + " Wins!"
+	if result = "win"
+		winMessage.text = "Player " + m.curPlayer + " Wins!"
+	else if result = "draw"
+		winMessage.text = "Draw!"
+	end if
 	winMessage.horizAlign = "center"
 	winMessage.vertAlign = "center"
 
@@ -97,5 +106,6 @@ sub restartGame()
 	m.grid.content = populateBoard()
 	m.layoutGroup.removeChildIndex(m.layoutGroup.getChildCount() - 1)
 	m.layoutGroup.removeChildIndex(m.layoutGroup.getChildCount() - 1)
+	m.turn = 0
 	m.grid.setFocus(true)
 end sub
